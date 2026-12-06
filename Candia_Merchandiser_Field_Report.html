@@ -1,0 +1,2067 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Candia Merchandiser Field Report</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+    :root {
+      --brand-navy: #092e6e;
+      --brand-blue: #124ec0;
+      --surface-bg: #f1f5f9;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--surface-bg);
+      color: #0f172a;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    input[type="number"]::-webkit-inner-spin-button,
+    input[type="number"]::-webkit-outer-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+    }
+  </style>
+</head>
+<body class="text-slate-800 pb-28 antialiased">
+
+  <!-- Top Header -->
+  <header class="bg-gradient-to-r from-[#092e6e] via-[#0d3e94] to-[#124ec0] text-white sticky top-0 z-30 shadow-md border-b border-blue-950/30">
+    <div class="max-w-3xl mx-auto px-4 py-3 flex items-center justify-between">
+      <div class="flex items-center gap-2.5">
+        <div class="w-9 h-9 rounded-xl bg-white text-[#092e6e] font-extrabold flex items-center justify-center text-lg shadow-sm ring-1 ring-white/40">
+          C
+        </div>
+        <div>
+          <h1 class="font-extrabold text-base leading-tight tracking-tight">Candia Merchandiser</h1>
+          <p class="text-[11px] text-blue-100 font-medium">Store Audit, SOS &amp; Multi-Expiry Checklist</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <button id="open-history-btn" type="button" class="px-2.5 py-1.5 rounded-lg bg-white/15 hover:bg-white/25 text-xs font-semibold flex items-center gap-1.5 transition border border-white/15">
+          <span>Saved</span>
+          <span id="history-badge" class="bg-white text-[#092e6e] text-[10px] font-extrabold px-1.5 py-0.5 rounded-full">0</span>
+        </button>
+        <button id="new-report-btn" type="button" class="px-2.5 py-1.5 rounded-lg bg-white/15 hover:bg-white/25 text-xs font-semibold transition border border-white/15">
+          New
+        </button>
+      </div>
+    </div>
+
+    <!-- Shared Report Link Banner -->
+    <div id="shared-banner" class="hidden bg-amber-400 text-slate-950 px-4 py-2 text-xs font-semibold border-t border-amber-500/30">
+      <div class="max-w-3xl mx-auto flex items-center justify-between gap-2">
+        <span>Viewing Shared Report Link</span>
+        <button id="exit-shared-btn" type="button" class="underline font-extrabold">Switch to Edit Mode</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-3xl mx-auto px-3.5 pt-4 space-y-4">
+
+    <!-- Section 1: Store & Visit Information -->
+    <section class="bg-white rounded-2xl shadow-xs border border-slate-200/90 p-4 space-y-3">
+      <div class="flex items-center justify-between">
+        <h2 class="text-xs font-extrabold uppercase tracking-wider text-slate-500">1. Store &amp; Visit Information</h2>
+        <button id="set-now-btn" type="button" class="text-xs font-bold text-[#124ec0] hover:underline">
+          Set Now
+        </button>
+      </div>
+
+      <!-- Saved Stores Quick Chips -->
+      <div id="saved-stores-bar" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
+        <span class="text-[11px] font-medium text-slate-400 shrink-0">Quick Stores:</span>
+        <div id="saved-stores-list" class="flex items-center gap-1.5"></div>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <div>
+          <label for="store-name" class="block text-xs font-semibold text-slate-600 mb-1">Supermarket / Customer Name *</label>
+          <div class="flex gap-1.5">
+            <input id="store-name" type="text" placeholder="e.g., Spinneys Hazmieh / Charcutier"
+              class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-[#124ec0] focus:border-transparent" />
+            <button id="save-store-preset-btn" type="button" title="Save store to quick bar"
+              class="shrink-0 px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold border border-slate-200 transition">
+              + Save
+            </button>
+          </div>
+        </div>
+
+        <div>
+          <label for="store-country" class="block text-xs font-semibold text-slate-600 mb-1">Country / Region</label>
+          <input id="store-country" type="text" value="Lebanon" placeholder="Country"
+            class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-[#124ec0] focus:border-transparent" />
+        </div>
+
+        <div>
+          <label for="report-date" class="block text-xs font-semibold text-slate-600 mb-1">Report Date</label>
+          <input id="report-date" type="date"
+            class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-[#124ec0]" />
+        </div>
+
+        <div>
+          <label for="report-time" class="block text-xs font-semibold text-slate-600 mb-1">Report Time</label>
+          <input id="report-time" type="time"
+            class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-[#124ec0]" />
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2: Share of Shelf (SOS) Calculator -->
+    <section class="bg-white rounded-2xl shadow-xs border border-slate-200/90 p-4 space-y-3">
+      <div class="flex items-center justify-between gap-2">
+        <div>
+          <h2 class="text-xs font-extrabold uppercase tracking-wider text-slate-500">2. Share of Shelf Calculator (Bays &amp; Phases)</h2>
+          <p class="text-[11px] text-slate-400">Bay % = 100 ÷ Bays • Phase % = Bay % ÷ Phases/Bay • SOS = Phases × Phase %</p>
+        </div>
+        <span id="sos-candia-badge" class="px-2.5 py-1 rounded-full bg-blue-50 text-[#092e6e] border border-blue-200 text-xs font-extrabold shrink-0">
+          Candia: 0.00%
+        </span>
+      </div>
+
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+        <div class="bg-slate-50 border border-slate-200 rounded-xl px-3 py-2">
+          <label for="sos-total-bays" class="block text-[10px] font-bold uppercase text-slate-500">Number of Bays</label>
+          <input id="sos-total-bays" type="number" min="1" step="1" value="3"
+            class="w-full bg-transparent text-base font-extrabold text-slate-900 focus:outline-none mt-0.5" />
+        </div>
+
+        <div class="bg-slate-50 border border-slate-200 rounded-xl px-3 py-2">
+          <label for="sos-phases-per-bay" class="block text-[10px] font-bold uppercase text-slate-500">Phases per Bay</label>
+          <input id="sos-phases-per-bay" type="number" min="1" step="1" value="10"
+            class="w-full bg-transparent text-base font-extrabold text-slate-900 focus:outline-none mt-0.5" />
+        </div>
+
+        <div class="bg-blue-50/80 border border-blue-200 rounded-xl px-3 py-2">
+          <div class="text-[10px] font-bold uppercase text-[#092e6e]">1 Bay %</div>
+          <div id="sos-bay-pct" class="text-sm font-extrabold text-[#092e6e] mt-1">33.33%</div>
+          <div id="sos-bay-formula" class="text-[10px] text-blue-700/80">100 ÷ 3</div>
+        </div>
+
+        <div class="bg-blue-50/80 border border-blue-200 rounded-xl px-3 py-2">
+          <div class="text-[10px] font-bold uppercase text-[#092e6e]">1 Phase %</div>
+          <div id="sos-phase-pct" class="text-sm font-extrabold text-[#092e6e] mt-1">3.33%</div>
+          <div id="sos-phase-formula" class="text-[10px] text-blue-700/80">33.33 ÷ 10</div>
+        </div>
+      </div>
+
+      <div id="sos-brands-list" class="space-y-2"></div>
+
+      <div class="flex items-center gap-2">
+        <button id="add-sos-brand-btn" type="button"
+          class="flex-1 py-2 px-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 border border-slate-200 text-xs font-bold transition">
+          + Add Brand
+        </button>
+        <button id="fill-remaining-sos-btn" type="button"
+          class="px-3 py-2 rounded-xl bg-blue-50 hover:bg-blue-100 text-[#092e6e] border border-blue-200 text-xs font-bold transition">
+          Assign Remaining to Last
+        </button>
+      </div>
+
+      <div class="border border-slate-200 rounded-xl overflow-hidden">
+        <div id="sos-breakdown-list" class="divide-y divide-slate-100 bg-white"></div>
+        <div id="sos-total-row" class="px-3.5 py-2.5 bg-emerald-100 text-emerald-950 text-xs font-extrabold flex items-center justify-between">
+          <span id="sos-total-label">Total Phases: 30 / 30 (3 bays × 10 phases)</span>
+          <span id="sos-total-pct">99.90%</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Live 4-Card Summary Strip -->
+    <section class="grid grid-cols-4 gap-2">
+      <div class="bg-white rounded-xl p-2.5 border border-slate-200/90 text-center shadow-2xs">
+        <div id="stat-oos" class="text-lg font-extrabold text-rose-600 leading-none">0</div>
+        <div class="text-[10px] font-semibold text-slate-500 mt-1">Out of Stock</div>
+      </div>
+      <div class="bg-white rounded-xl p-2.5 border border-slate-200/90 text-center shadow-2xs">
+        <div id="stat-order" class="text-lg font-extrabold text-[#124ec0] leading-none">0</div>
+        <div class="text-[10px] font-semibold text-slate-500 mt-1">Carton Order</div>
+      </div>
+      <div class="bg-white rounded-xl p-2.5 border border-slate-200/90 text-center shadow-2xs">
+        <div id="stat-expiry" class="text-lg font-extrabold text-amber-600 leading-none">0</div>
+        <div class="text-[10px] font-semibold text-slate-500 mt-1">Exp / Near Exp</div>
+      </div>
+      <div class="bg-white rounded-xl p-2.5 border border-slate-200/90 text-center shadow-2xs">
+        <div id="stat-checklist-logged" class="text-lg font-extrabold text-emerald-600 leading-none">0</div>
+        <div class="text-[10px] font-semibold text-slate-500 mt-1">Checklist Logged</div>
+      </div>
+    </section>
+
+    <!-- Search & Filter Controls -->
+    <section class="bg-white rounded-2xl shadow-xs border border-slate-200/90 p-3.5 space-y-3 sticky top-[60px] z-20">
+      <div class="flex items-center gap-2">
+        <div class="relative flex-1">
+          <input id="search-input" type="text" placeholder="Search product, brand (Candia, Mazaraana, Libanlait, Joocys)..."
+            class="w-full rounded-xl bg-slate-100 border border-slate-200 pl-3.5 pr-8 py-2 text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#124ec0]" />
+          <button id="clear-search" type="button" class="hidden absolute right-2.5 top-2 text-slate-400 hover:text-slate-600 text-sm font-bold">✕</button>
+        </div>
+        <button id="only-active-btn" type="button"
+          class="shrink-0 px-3 py-2 rounded-xl border border-slate-200 bg-slate-50 text-xs font-bold text-slate-600 transition">
+          Marked Only
+        </button>
+      </div>
+
+      <!-- Category Filter Pills -->
+      <div id="category-filters" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5"></div>
+    </section>
+
+    <!-- Product Audit Cards Container -->
+    <section id="product-list" class="space-y-3"></section>
+
+    <!-- Section 3: All Products Checklist (Multi-Expiry Date Database) -->
+    <section id="all-products-checklist-section" class="bg-white rounded-2xl shadow-xs border border-slate-200/90 p-4 space-y-3.5">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-100 pb-3">
+        <div>
+          <h2 class="text-xs font-extrabold uppercase tracking-wider text-slate-500">3. All Products Checklist (Multi-Expiry Date Database)</h2>
+          <p class="text-[11px] text-slate-400">Enter quantity, expiry date &amp; optional batch note, then click <strong>OK / Save Date</strong> to store multiple dates per item</p>
+        </div>
+        <div class="flex items-center gap-1.5 flex-wrap">
+          <button id="checklist-only-entered-btn" type="button"
+            class="px-2.5 py-1.5 rounded-xl border border-slate-200 bg-slate-50 text-[11px] font-bold text-slate-600 transition">
+            Logged Only
+          </button>
+          <button id="clear-checklist-btn" type="button"
+            class="px-2.5 py-1.5 rounded-xl border border-rose-200 bg-rose-50 hover:bg-rose-100 text-rose-700 text-[11px] font-bold transition">
+            Clear Batches
+          </button>
+        </div>
+      </div>
+
+      <!-- Checklist Counters -->
+      <div class="grid grid-cols-3 gap-2">
+        <div class="bg-slate-50 border border-slate-200/90 rounded-xl px-3 py-2 text-center">
+          <div id="chk-logged-items" class="text-base font-extrabold text-slate-900 leading-none">0</div>
+          <div class="text-[10px] font-semibold text-slate-500 mt-1">Products Logged</div>
+        </div>
+        <div class="bg-blue-50/75 border border-blue-200/90 rounded-xl px-3 py-2 text-center">
+          <div id="chk-total-qty" class="text-base font-extrabold text-[#092e6e] leading-none">0</div>
+          <div class="text-[10px] font-semibold text-blue-800/80 mt-1">Total Units</div>
+        </div>
+        <div class="bg-amber-50/75 border border-amber-200/90 rounded-xl px-3 py-2 text-center">
+          <div id="chk-batches-count" class="text-base font-extrabold text-amber-700 leading-none">0</div>
+          <div class="text-[10px] font-semibold text-amber-900/80 mt-1">Saved Expiry Batches</div>
+        </div>
+      </div>
+
+      <!-- Checklist Search -->
+      <div class="relative">
+        <input id="checklist-search-input" type="text" placeholder="Search full checklist by product, brand, or category..."
+          class="w-full rounded-xl bg-slate-100 border border-slate-200 pl-3.5 pr-8 py-2 text-xs sm:text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#124ec0]" />
+        <button id="clear-checklist-search" type="button"
+          class="hidden absolute right-2.5 top-2 text-slate-400 hover:text-slate-600 text-sm font-bold">✕</button>
+      </div>
+
+      <!-- Full Catalog Multi-Batch Checklist -->
+      <div id="all-products-checklist-rows" class="space-y-2.5"></div>
+    </section>
+
+    <!-- Additional Merchandiser Notes -->
+    <section class="bg-white rounded-2xl shadow-xs border border-slate-200/90 p-4">
+      <label for="report-notes" class="block text-xs font-extrabold uppercase tracking-wider text-slate-500 mb-1.5">Additional Merchandiser Notes (Optional)</label>
+      <textarea id="report-notes" rows="2" placeholder="Shelf space notes, expired stock disposal, damaged cartons, promotion display..."
+        class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#124ec0]"></textarea>
+    </section>
+
+  </main>
+
+  <!-- Fixed Bottom Action Bar -->
+  <footer class="fixed bottom-0 inset-x-0 bg-white/95 backdrop-blur border-t border-slate-200 p-3 z-30 shadow-lg">
+    <div class="max-w-3xl mx-auto flex items-center gap-2">
+      <button id="save-visit-btn" type="button"
+        class="px-3.5 py-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-xs sm:text-sm transition shrink-0 border border-slate-200">
+        Save Visit
+      </button>
+      <button id="open-report-modal-btn" type="button"
+        class="flex-1 py-3 px-4 rounded-xl bg-[#092e6e] hover:bg-[#072354] text-white font-bold text-sm shadow-sm transition flex items-center justify-center gap-2">
+        <span>Generate Link &amp; Send to Supervisor</span>
+      </button>
+    </div>
+  </footer>
+
+  <!-- Report & Share Modal -->
+  <div id="report-modal" class="hidden fixed inset-0 bg-slate-900/60 backdrop-blur-2xs z-50 flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="bg-white w-full max-w-2xl rounded-t-3xl sm:rounded-2xl shadow-2xl max-h-[90vh] flex flex-col overflow-hidden">
+      <div class="px-5 py-4 border-b border-slate-200 flex items-center justify-between bg-slate-50">
+        <div>
+          <h3 class="font-extrabold text-base text-slate-900">Supervisor Report Ready</h3>
+          <p class="text-xs text-slate-500">Share direct link or send formatted summary via WhatsApp</p>
+        </div>
+        <button id="close-report-modal-btn" type="button" class="w-8 h-8 rounded-full bg-slate-200 hover:bg-slate-300 text-slate-700 font-bold flex items-center justify-center">✕</button>
+      </div>
+
+      <div class="p-5 overflow-y-auto space-y-4">
+        <div class="bg-blue-50 border border-blue-200 rounded-xl p-3 space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold text-[#092e6e]">Direct Report Link (Contains Full Report Data)</span>
+            <span id="link-copied-badge" class="hidden text-[11px] font-bold text-emerald-600">Copied!</span>
+          </div>
+          <div class="flex gap-2">
+            <input id="share-link-input" type="text" readonly
+              class="w-full bg-white border border-blue-200 rounded-lg px-2.5 py-2 text-xs text-slate-700 font-mono" />
+            <button id="copy-share-link-btn" type="button"
+              class="shrink-0 px-3.5 py-2 rounded-lg bg-[#092e6e] text-white text-xs font-bold hover:bg-blue-950 transition">
+              Copy Link
+            </button>
+          </div>
+          <p class="text-[11px] text-slate-500">
+            Note: If opened as a local file on your phone, use <strong>Send via WhatsApp</strong> or <strong>Copy Report Text</strong> so your supervisor can read every detail immediately without needing a hosted server.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+          <button id="send-whatsapp-btn" type="button"
+            class="py-3 px-4 rounded-xl bg-[#25D366] hover:bg-[#20bd5a] text-white font-bold text-sm shadow-2xs transition flex items-center justify-center gap-2">
+            <span>Send via WhatsApp</span>
+          </button>
+          <button id="copy-report-text-btn" type="button"
+            class="py-3 px-4 rounded-xl bg-slate-800 hover:bg-slate-900 text-white font-bold text-sm shadow-2xs transition flex items-center justify-center gap-2">
+            <span id="copy-text-label">Copy Formatted Report</span>
+          </button>
+        </div>
+
+        <div>
+          <label for="report-preview-text" class="block text-xs font-bold text-slate-500 uppercase mb-1">Formatted Supervisor Message Preview</label>
+          <pre id="report-preview-text"
+            class="bg-slate-900 text-slate-100 rounded-xl p-3.5 text-xs font-mono whitespace-pre-wrap leading-relaxed max-h-64 overflow-y-auto"></pre>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Saved Reports History Modal -->
+  <div id="history-modal" class="hidden fixed inset-0 bg-slate-900/60 backdrop-blur-2xs z-50 flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="bg-white w-full max-w-lg rounded-t-3xl sm:rounded-2xl shadow-2xl max-h-[85vh] flex flex-col overflow-hidden">
+      <div class="px-5 py-4 border-b border-slate-200 flex items-center justify-between">
+        <h3 class="font-extrabold text-base text-slate-900">Saved Customer Reports</h3>
+        <button id="close-history-modal-btn" type="button" class="w-8 h-8 rounded-full bg-slate-200 hover:bg-slate-300 text-slate-700 font-bold">✕</button>
+      </div>
+      <div id="history-list" class="p-4 overflow-y-auto space-y-2.5"></div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="hidden fixed top-16 left-1/2 -translate-x-1/2 bg-slate-900 text-white text-xs font-semibold px-4 py-2.5 rounded-full shadow-lg z-50">
+  </div>
+
+  <script>
+    // Complete Product Catalog across Candia, Mazaraana, Libanlait, and Joocys
+    const PRODUCTS = [
+      // UHT 1 Litre Candia
+      { id: "uht1_candia_full", category: "UHT", group: "UHT 1 Litre Candia", brand: "Candia", name: "UHT 1L Full Entier", isCarton: true },
+      { id: "uht1_candia_half", category: "UHT", group: "UHT 1 Litre Candia", brand: "Candia", name: "UHT 1L Half Entier", isCarton: true },
+      { id: "uht1_candia_sil", category: "UHT", group: "UHT 1 Litre Candia", brand: "Candia", name: "UHT 1L Silhouette", isCarton: true },
+      { id: "uht1_candia_lac", category: "UHT", group: "UHT 1 Litre Candia", brand: "Candia", name: "UHT 1L Lactose Free", isCarton: true },
+      { id: "uht1_candia_viva", category: "UHT", group: "UHT 1 Litre Candia", brand: "Candia", name: "UHT 1L Viva", isCarton: true },
+
+      // UHT 1 Litre Mazaraana
+      { id: "uht1_maz_whole", category: "UHT", group: "UHT 1 Litre Mazaraana", brand: "Mazaraana", name: "UHT 1L Whole Milk", isCarton: true },
+      { id: "uht1_maz_nonfat", category: "UHT", group: "UHT 1 Litre Mazaraana", brand: "Mazaraana", name: "UHT 1L Non Fat", isCarton: true },
+      { id: "uht1_maz_lowfat", category: "UHT", group: "UHT 1 Litre Mazaraana", brand: "Mazaraana", name: "UHT 1L Low Fat", isCarton: true },
+
+      // UHT 180ml
+      { id: "uht180_full", category: "UHT", group: "UHT 180ml Candia", brand: "Candia", name: "UHT 180ml Full Entier", isCarton: true },
+      { id: "uht180_half", category: "UHT", group: "UHT 180ml Candia", brand: "Candia", name: "UHT 180ml Half Entier", isCarton: true },
+      { id: "uht180_sil", category: "UHT", group: "UHT 180ml Candia", brand: "Candia", name: "UHT 180ml Silhouette", isCarton: true },
+      { id: "uht180_lac", category: "UHT", group: "UHT 180ml Candia", brand: "Candia", name: "UHT 180ml Lactose Free", isCarton: true },
+      { id: "uht180_viva", category: "UHT", group: "UHT 180ml Candia", brand: "Candia", name: "UHT 180ml Viva", isCarton: true },
+
+      // UHT 125ml
+      { id: "uht125_full", category: "UHT", group: "UHT 125ml Candia", brand: "Candia", name: "UHT 125ml Full Entier", isCarton: true },
+      { id: "uht125_half", category: "UHT", group: "UHT 125ml Candia", brand: "Candia", name: "UHT 125ml Half Entier", isCarton: true },
+      { id: "uht125_viva", category: "UHT", group: "UHT 125ml Candia", brand: "Candia", name: "UHT 125ml Viva", isCarton: true },
+
+      // Fresh Milk (Shelf Only)
+      { id: "fresh_full", category: "Fresh Milk", group: "Fresh Milk", brand: "Candia", name: "Fresh Milk Full Entier", isCarton: false },
+      { id: "fresh_half", category: "Fresh Milk", group: "Fresh Milk", brand: "Candia", name: "Fresh Milk Half Entier", isCarton: false },
+      { id: "fresh_sil", category: "Fresh Milk", group: "Fresh Milk", brand: "Candia", name: "Fresh Milk Silhouette", isCarton: false },
+      { id: "fresh_lac", category: "Fresh Milk", group: "Fresh Milk", brand: "Candia", name: "Fresh Milk Lactose Free", isCarton: false },
+
+      // Ayran
+      { id: "ayran_1l", category: "Ayran", group: "Ayran", brand: "Candia", name: "Ayran 1 Litre", isCarton: false },
+      { id: "ayran_250", category: "Ayran", group: "Ayran", brand: "Candia", name: "Ayran 250ml", isCarton: false },
+      { id: "ayran_250_zero", category: "Ayran", group: "Ayran", brand: "Candia", name: "Ayran 250ml Zero Fat", isCarton: false },
+      { id: "ayran_180_carton", category: "Ayran", group: "Ayran", brand: "Candia", name: "Ayran 180ml Carton", isCarton: true },
+      { id: "ayran_250_maz", category: "Ayran", group: "Ayran", brand: "Mazaraana", name: "Ayran 250ml Mazaraana", isCarton: false },
+
+      // Labneh
+      { id: "labneh_can_450_ent", category: "Labneh", group: "Labneh Candia 450g", brand: "Candia", name: "Labneh Candia 450g Entier", isCarton: false },
+      { id: "labneh_can_450_sil", category: "Labneh", group: "Labneh Candia 450g", brand: "Candia", name: "Labneh Candia 450g Silhouette", isCarton: false },
+      { id: "labneh_can_450_lac", category: "Labneh", group: "Labneh Candia 450g", brand: "Candia", name: "Labneh Candia 450g Lactose Free", isCarton: false },
+      { id: "labneh_can_900_ent", category: "Labneh", group: "Labneh Candia 900g", brand: "Candia", name: "Labneh Candia 900g Entier", isCarton: false },
+      { id: "labneh_lib_450", category: "Labneh", group: "Labneh Libanlait", brand: "Libanlait", name: "Labneh Libanlait 450g", isCarton: false },
+      { id: "labneh_lib_900", category: "Labneh", group: "Labneh Libanlait", brand: "Libanlait", name: "Labneh Libanlait 900g", isCarton: false },
+      { id: "labneh_maz_400", category: "Labneh", group: "Labneh Mazaraana", brand: "Mazaraana", name: "Labneh Mazaraana 400g", isCarton: false },
+      { id: "labneh_maz_900", category: "Labneh", group: "Labneh Mazaraana", brand: "Mazaraana", name: "Labneh Mazaraana 900g", isCarton: false },
+
+      // Laban
+      { id: "laban_can_ent_1kg", category: "Laban", group: "Laban Candia Entier", brand: "Candia", name: "Laban Candia Entier 1kg", isCarton: false },
+      { id: "laban_can_ent_2kg", category: "Laban", group: "Laban Candia Entier", brand: "Candia", name: "Laban Candia Entier 2kg", isCarton: false },
+      { id: "laban_can_zero_1kg", category: "Laban", group: "Laban Candia Zero Fat", brand: "Candia", name: "Laban Candia Zero Fat 1kg", isCarton: false },
+      { id: "laban_can_zero_2kg", category: "Laban", group: "Laban Candia Zero Fat", brand: "Candia", name: "Laban Candia Zero Fat 2kg", isCarton: false },
+      { id: "laban_lib_1kg", category: "Laban", group: "Laban Libanlait", brand: "Libanlait", name: "Laban Libanlait 1kg", isCarton: false },
+      { id: "laban_lib_zero_1kg", category: "Laban", group: "Laban Libanlait", brand: "Libanlait", name: "Laban Libanlait Zero Fat 1kg", isCarton: false },
+      { id: "laban_lib_2kg", category: "Laban", group: "Laban Libanlait", brand: "Libanlait", name: "Laban Libanlait 2kg", isCarton: false },
+      { id: "laban_maz_1kg", category: "Laban", group: "Laban Mazaraana", brand: "Mazaraana", name: "Laban Mazaraana 1kg", isCarton: false },
+      { id: "laban_maz_2kg", category: "Laban", group: "Laban Mazaraana", brand: "Mazaraana", name: "Laban Mazaraana 2kg", isCarton: false },
+
+      // Cheese Candia
+      { id: "chs_can_hal", category: "Cheese", group: "Cheese Candia", brand: "Candia", name: "Cheese Candia Halloum", isCarton: false },
+      { id: "chs_can_hal_light", category: "Cheese", group: "Cheese Candia", brand: "Candia", name: "Cheese Candia Halloum Light", isCarton: false },
+      { id: "chs_can_acc", category: "Cheese", group: "Cheese Candia", brand: "Candia", name: "Cheese Candia Accawi", isCarton: false },
+      { id: "chs_can_acc_light", category: "Cheese", group: "Cheese Candia", brand: "Candia", name: "Cheese Candia Accawi Light", isCarton: false },
+      { id: "chs_can_dc", category: "Cheese", group: "Cheese Candia", brand: "Candia", name: "Cheese Candia Double Cream", isCarton: false },
+      { id: "chs_can_kob", category: "Cheese", group: "Cheese Candia", brand: "Candia", name: "Cheese Candia Halloum Kobrsi", isCarton: false },
+
+      // Cheese Libanlait
+      { id: "chs_lib_hal", category: "Cheese", group: "Cheese Libanlait", brand: "Libanlait", name: "Cheese Libanlait Halloum", isCarton: false },
+      { id: "chs_lib_hal_light", category: "Cheese", group: "Cheese Libanlait", brand: "Libanlait", name: "Cheese Libanlait Halloum Light", isCarton: false },
+      { id: "chs_lib_acc", category: "Cheese", group: "Cheese Libanlait", brand: "Libanlait", name: "Cheese Libanlait Accawi", isCarton: false },
+      { id: "chs_lib_acc_light", category: "Cheese", group: "Cheese Libanlait", brand: "Libanlait", name: "Cheese Libanlait Accawi Light", isCarton: false },
+      { id: "chs_lib_dc", category: "Cheese", group: "Cheese Libanlait", brand: "Libanlait", name: "Cheese Libanlait Double Cream", isCarton: false },
+      { id: "chs_lib_bul", category: "Cheese", group: "Cheese Libanlait", brand: "Libanlait", name: "Cheese Libanlait Bulgarian", isCarton: false },
+
+      // Juices Candia 180ml (Carton)
+      { id: "j180_sb", category: "Juices & Flavored Milk", group: "Juices Candia 180ml", brand: "Candia", name: "Juice 180ml Fraise & Banana", isCarton: true },
+      { id: "j180_or", category: "Juices & Flavored Milk", group: "Juices Candia 180ml", brand: "Candia", name: "Juice 180ml Orange", isCarton: true },
+      { id: "j180_ma", category: "Juices & Flavored Milk", group: "Juices Candia 180ml", brand: "Candia", name: "Juice 180ml Mango", isCarton: true },
+      { id: "j180_ap", category: "Juices & Flavored Milk", group: "Juices Candia 180ml", brand: "Candia", name: "Juice 180ml Apple", isCarton: true },
+      { id: "j180_co", category: "Juices & Flavored Milk", group: "Juices Candia 180ml", brand: "Candia", name: "Juice 180ml Cocktail", isCarton: true },
+      { id: "j180_pi", category: "Juices & Flavored Milk", group: "Juices Candia 180ml", brand: "Candia", name: "Juice 180ml Pineapple", isCarton: true },
+      { id: "j180_gr", category: "Juices & Flavored Milk", group: "Juices Candia 180ml", brand: "Candia", name: "Juice 180ml Grape", isCarton: true },
+
+      // Juices Candia 125ml (Carton)
+      { id: "j125_sb", category: "Juices & Flavored Milk", group: "Juices Candia 125ml", brand: "Candia", name: "Juice 125ml Fraise & Banana", isCarton: true },
+      { id: "j125_or", category: "Juices & Flavored Milk", group: "Juices Candia 125ml", brand: "Candia", name: "Juice 125ml Orange", isCarton: true },
+      { id: "j125_ma", category: "Juices & Flavored Milk", group: "Juices Candia 125ml", brand: "Candia", name: "Juice 125ml Mango", isCarton: true },
+      { id: "j125_ap", category: "Juices & Flavored Milk", group: "Juices Candia 125ml", brand: "Candia", name: "Juice 125ml Apple", isCarton: true },
+      { id: "j125_co", category: "Juices & Flavored Milk", group: "Juices Candia 125ml", brand: "Candia", name: "Juice 125ml Cocktail", isCarton: true },
+      { id: "j125_pi", category: "Juices & Flavored Milk", group: "Juices Candia 125ml", brand: "Candia", name: "Juice 125ml Pineapple", isCarton: true },
+
+      // Flavored Milk (Carton)
+      { id: "choc_180", category: "Juices & Flavored Milk", group: "Flavored Milk", brand: "Candia", name: "Chocolate & Milk 180ml", isCarton: true },
+      { id: "choc_125", category: "Juices & Flavored Milk", group: "Flavored Milk", brand: "Candia", name: "Chocolate & Milk 125ml", isCarton: true },
+      { id: "fraise_180", category: "Juices & Flavored Milk", group: "Flavored Milk", brand: "Candia", name: "Fraise & Milk 180ml", isCarton: true },
+      { id: "fraise_125", category: "Juices & Flavored Milk", group: "Flavored Milk", brand: "Candia", name: "Fraise & Milk 125ml", isCarton: true },
+
+      // Joocys 180ml & 1L (Carton)
+      { id: "jcy180_pi", category: "Juices & Flavored Milk", group: "Joocys 180ml", brand: "Joocys", name: "Joocys 180ml Pineapple", isCarton: true },
+      { id: "jcy180_ap", category: "Juices & Flavored Milk", group: "Joocys 180ml", brand: "Joocys", name: "Joocys 180ml Apple", isCarton: true },
+      { id: "jcy180_or", category: "Juices & Flavored Milk", group: "Joocys 180ml", brand: "Joocys", name: "Joocys 180ml Orange", isCarton: true },
+      { id: "jcy180_ma", category: "Juices & Flavored Milk", group: "Joocys 180ml", brand: "Joocys", name: "Joocys 180ml Mango", isCarton: true },
+      { id: "jcy1l_pi", category: "Juices & Flavored Milk", group: "Joocys 1 Litre", brand: "Joocys", name: "Joocys 1L Pineapple", isCarton: true },
+      { id: "jcy1l_ap", category: "Juices & Flavored Milk", group: "Joocys 1 Litre", brand: "Joocys", name: "Joocys 1L Apple", isCarton: true },
+      { id: "jcy1l_or", category: "Juices & Flavored Milk", group: "Joocys 1 Litre", brand: "Joocys", name: "Joocys 1L Orange", isCarton: true }
+    ];
+
+    const PRODUCT_MAP = {};
+    PRODUCTS.forEach(p => {
+      PRODUCT_MAP[p.id] = p;
+    });
+
+    const CATEGORIES = [
+      "All",
+      "UHT",
+      "Fresh Milk",
+      "Ayran",
+      "Labneh",
+      "Laban",
+      "Cheese",
+      "Juices & Flavored Milk",
+      "Carton Only (Backstore)"
+    ];
+
+    const STORAGE_KEY_REPORTS = "candia_merch_reports_v3";
+    const STORAGE_KEY_STORES = "candia_merch_stores_v3";
+    const STORAGE_KEY_BATCHES = "candia_merch_expiry_batches_v3";
+    const IDB_NAME = "CandiaMerchandiserDB";
+    const IDB_VERSION = 1;
+    const IDB_STORE_BATCHES = "expiry_batches";
+    const IDB_STORE_REPORTS = "saved_reports";
+
+    let activeCategory = "All";
+    let onlyActiveFilter = false;
+    let checklistOnlyEntered = false;
+    let itemState = {};
+    let draftBatchInputs = {};
+    let editingBatchMap = {};
+    let idbInstance = null;
+
+    let sosBrands = [
+      { id: "b_candia", name: "Candia", phases: 14 },
+      { id: "b_taanayel", name: "Taanayel", phases: 14 },
+      { id: "b_leen", name: "Leen", phases: 2 }
+    ];
+
+    // --- IndexedDB + localStorage Persistent Database Layer ---
+    function openDatabase() {
+      return new Promise((resolve) => {
+        if (!("indexedDB" in window)) {
+          resolve(null);
+          return;
+        }
+        try {
+          const req = indexedDB.open(IDB_NAME, IDB_VERSION);
+          req.onupgradeneeded = (event) => {
+            const db = event.target.result;
+            if (!db.objectStoreNames.contains(IDB_STORE_BATCHES)) {
+              db.createObjectStore(IDB_STORE_BATCHES, { keyPath: "productId" });
+            }
+            if (!db.objectStoreNames.contains(IDB_STORE_REPORTS)) {
+              db.createObjectStore(IDB_STORE_REPORTS, { keyPath: "id" });
+            }
+          };
+          req.onsuccess = () => {
+            idbInstance = req.result;
+            resolve(idbInstance);
+          };
+          req.onerror = () => {
+            resolve(null);
+          };
+        } catch {
+          resolve(null);
+        }
+      });
+    }
+
+    function readBatchesFromLocalStorage() {
+      try {
+        const parsed = JSON.parse(localStorage.getItem(STORAGE_KEY_BATCHES)) || {};
+        return typeof parsed === "object" && parsed !== null ? parsed : {};
+      } catch {
+        return {};
+      }
+    }
+
+    function writeBatchesToLocalStorage(mapObj) {
+      try {
+        localStorage.setItem(STORAGE_KEY_BATCHES, JSON.stringify(mapObj));
+      } catch (err) {
+        console.error("localStorage batch write failed:", err);
+      }
+    }
+
+    function persistProductBatchesToDB(productId, batches) {
+      const safeBatches = Array.isArray(batches) ? batches : [];
+      const currentMap = readBatchesFromLocalStorage();
+      if (safeBatches.length > 0) {
+        currentMap[productId] = safeBatches;
+      } else {
+        delete currentMap[productId];
+      }
+      writeBatchesToLocalStorage(currentMap);
+
+      if (idbInstance) {
+        try {
+          const tx = idbInstance.transaction(IDB_STORE_BATCHES, "readwrite");
+          const store = tx.objectStore(IDB_STORE_BATCHES);
+          if (safeBatches.length > 0) {
+            store.put({ productId, batches: safeBatches, updatedAt: new Date().toISOString() });
+          } else {
+            store.delete(productId);
+          }
+        } catch (err) {
+          console.error("IndexedDB batch write failed:", err);
+        }
+      }
+    }
+
+    function persistAllBatchesToDB() {
+      const mapObj = {};
+      PRODUCTS.forEach(p => {
+        const d = getItemData(p.id);
+        if (d.batches.length > 0) {
+          mapObj[p.id] = d.batches;
+        }
+      });
+      writeBatchesToLocalStorage(mapObj);
+
+      if (idbInstance) {
+        try {
+          const tx = idbInstance.transaction(IDB_STORE_BATCHES, "readwrite");
+          const store = tx.objectStore(IDB_STORE_BATCHES);
+          store.clear();
+          Object.keys(mapObj).forEach(productId => {
+            store.put({ productId, batches: mapObj[productId], updatedAt: new Date().toISOString() });
+          });
+        } catch (err) {
+          console.error("IndexedDB bulk batch sync failed:", err);
+        }
+      }
+    }
+
+    function loadPersistedBatchesFromDB() {
+      return new Promise((resolve) => {
+        const lsMap = readBatchesFromLocalStorage();
+        if (!idbInstance) {
+          resolve(lsMap);
+          return;
+        }
+        try {
+          const tx = idbInstance.transaction(IDB_STORE_BATCHES, "readonly");
+          const store = tx.objectStore(IDB_STORE_BATCHES);
+          const req = store.getAll();
+          req.onsuccess = () => {
+            const rows = req.result || [];
+            if (rows.length > 0) {
+              const idbMap = {};
+              rows.forEach(r => {
+                if (r && r.productId && Array.isArray(r.batches) && r.batches.length > 0) {
+                  idbMap[r.productId] = r.batches;
+                }
+              });
+              writeBatchesToLocalStorage(idbMap);
+              resolve(idbMap);
+            } else {
+              resolve(lsMap);
+            }
+          };
+          req.onerror = () => resolve(lsMap);
+        } catch {
+          resolve(lsMap);
+        }
+      });
+    }
+
+    function persistReportsToDB(reportsList) {
+      try {
+        localStorage.setItem(STORAGE_KEY_REPORTS, JSON.stringify(reportsList));
+      } catch (err) {
+        console.error("localStorage report write failed:", err);
+      }
+      if (idbInstance) {
+        try {
+          const tx = idbInstance.transaction(IDB_STORE_REPORTS, "readwrite");
+          const store = tx.objectStore(IDB_STORE_REPORTS);
+          store.clear();
+          reportsList.forEach(rep => store.put(rep));
+        } catch (err) {
+          console.error("IndexedDB report write failed:", err);
+        }
+      }
+    }
+
+    function loadReportsFromDB() {
+      return new Promise((resolve) => {
+        let lsList = [];
+        try {
+          lsList = JSON.parse(localStorage.getItem(STORAGE_KEY_REPORTS)) || [];
+        } catch {
+          lsList = [];
+        }
+        if (!idbInstance) {
+          resolve(lsList);
+          return;
+        }
+        try {
+          const tx = idbInstance.transaction(IDB_STORE_REPORTS, "readonly");
+          const store = tx.objectStore(IDB_STORE_REPORTS);
+          const req = store.getAll();
+          req.onsuccess = () => {
+            const rows = (req.result || []).sort((a, b) => (b.id || 0) - (a.id || 0));
+            if (rows.length > 0) {
+              try {
+                localStorage.setItem(STORAGE_KEY_REPORTS, JSON.stringify(rows));
+              } catch {}
+              resolve(rows);
+            } else {
+              resolve(lsList);
+            }
+          };
+          req.onerror = () => resolve(lsList);
+        } catch {
+          resolve(lsList);
+        }
+      });
+    }
+
+    // --- Date & Status Helpers ---
+    function getTodayISO() {
+      const now = new Date();
+      const yyyy = now.getFullYear();
+      const mm = String(now.getMonth() + 1).padStart(2, "0");
+      const dd = String(now.getDate()).padStart(2, "0");
+      return `${yyyy}-${mm}-${dd}`;
+    }
+
+    function getDaysUntilDate(dateStr) {
+      if (!dateStr) return null;
+      const parts = dateStr.split("-");
+      if (parts.length !== 3) return null;
+      const target = new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]));
+      const now = new Date();
+      const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+      return Math.round((target.getTime() - today.getTime()) / 86400000);
+    }
+
+    function getBatchExpiryMeta(expDateStr) {
+      const diff = getDaysUntilDate(expDateStr);
+      if (diff === null) {
+        return { kind: "ok", label: "NO DATE", badgeCls: "bg-slate-200 text-slate-700" };
+      }
+      if (diff < 0) {
+        return { kind: "expired", label: "EXPIRED", badgeCls: "bg-rose-600 text-white" };
+      }
+      if (diff === 0) {
+        return { kind: "expired", label: "DUE TODAY", badgeCls: "bg-rose-600 text-white" };
+      }
+      if (diff <= 3) {
+        return { kind: "soon", label: `SOON (${diff}d)`, badgeCls: "bg-amber-500 text-white" };
+      }
+      return { kind: "ok", label: `OK (${diff}d)`, badgeCls: "bg-emerald-100 text-emerald-800" };
+    }
+
+    function setNowDateTime() {
+      const now = new Date();
+      const hh = String(now.getHours()).padStart(2, "0");
+      const min = String(now.getMinutes()).padStart(2, "0");
+      document.getElementById("report-date").value = getTodayISO();
+      document.getElementById("report-time").value = `${hh}:${min}`;
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.classList.remove("hidden");
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => t.classList.add("hidden"), 2400);
+    }
+
+    // --- Item State & Draft Batch State ---
+    function normalizeBatch(b) {
+      return {
+        id: b.id || ("batch_" + Date.now() + "_" + Math.floor(Math.random() * 100000)),
+        qty: Math.max(1, parseInt(b.qty, 10) || 1),
+        expDate: b.expDate || "",
+        note: typeof b.note === "string" ? b.note.trim() : "",
+        savedAt: b.savedAt || new Date().toISOString()
+      };
+    }
+
+    function getItemData(id) {
+      if (!itemState[id]) {
+        itemState[id] = {
+          oos: false,
+          orderQty: 0,
+          depot: "",
+          batches: []
+        };
+      }
+      if (!Array.isArray(itemState[id].batches)) {
+        itemState[id].batches = [];
+      }
+      itemState[id].orderQty = Math.max(0, parseInt(itemState[id].orderQty, 10) || 0);
+      return itemState[id];
+    }
+
+    function getDraftBatch(id) {
+      if (!draftBatchInputs[id]) {
+        draftBatchInputs[id] = {
+          qty: "",
+          expDate: "",
+          note: ""
+        };
+      }
+      return draftBatchInputs[id];
+    }
+
+    function getTotalBatchQtyForItem(id) {
+      const d = getItemData(id);
+      return d.batches.reduce((sum, b) => sum + (Math.max(0, parseInt(b.qty, 10) || 0)), 0);
+    }
+
+    function getItemExpiryFlags(id) {
+      const d = getItemData(id);
+      let hasExpired = false;
+      let hasSoon = false;
+      d.batches.forEach(b => {
+        const meta = getBatchExpiryMeta(b.expDate);
+        if (meta.kind === "expired") hasExpired = true;
+        if (meta.kind === "soon") hasSoon = true;
+      });
+      return { hasExpired, hasSoon, flagged: hasExpired || hasSoon };
+    }
+
+    function isItemModified(id) {
+      const d = getItemData(id);
+      return d.oos || d.orderQty > 0 || d.depot !== "" || d.batches.length > 0;
+    }
+
+    // --- Store Presets ---
+    function getSavedStores() {
+      try {
+        return JSON.parse(localStorage.getItem(STORAGE_KEY_STORES)) || [];
+      } catch {
+        return [];
+      }
+    }
+
+    function saveCurrentStorePreset() {
+      const name = document.getElementById("store-name").value.trim();
+      const country = document.getElementById("store-country").value.trim() || "Lebanon";
+      if (!name) {
+        showToast("Enter a supermarket name first");
+        return;
+      }
+      let stores = getSavedStores().filter(s => s.name.toLowerCase() !== name.toLowerCase());
+      stores.unshift({ name, country });
+      stores = stores.slice(0, 7);
+      try {
+        localStorage.setItem(STORAGE_KEY_STORES, JSON.stringify(stores));
+      } catch (err) {
+        console.error("Failed to save store preset:", err);
+      }
+      renderSavedStores();
+      showToast(`Saved "${name}" to quick bar`);
+    }
+
+    function renderSavedStores() {
+      const stores = getSavedStores();
+      const container = document.getElementById("saved-stores-list");
+      if (stores.length === 0) {
+        container.innerHTML = `<span class="text-[11px] text-slate-400 italic">Type store &amp; click + Save</span>`;
+        return;
+      }
+      container.innerHTML = stores.map((s, idx) => `
+        <button type="button" data-action="select-store" data-store-idx="${idx}"
+          class="shrink-0 px-2.5 py-1 rounded-full bg-blue-50 hover:bg-blue-100 text-[#092e6e] border border-blue-200 text-[11px] font-semibold transition">
+          ${escapeHtml(s.name)}
+        </button>
+      `).join("");
+    }
+
+    function selectStorePreset(idx) {
+      const stores = getSavedStores();
+      if (!stores[idx]) return;
+      document.getElementById("store-name").value = stores[idx].name;
+      document.getElementById("store-country").value = stores[idx].country || "Lebanon";
+      setNowDateTime();
+      showToast(`Selected ${stores[idx].name}`);
+    }
+
+    // --- Share of Shelf (SOS) Calculator ---
+    function renderSOSBrands() {
+      const container = document.getElementById("sos-brands-list");
+      container.innerHTML = sosBrands.map((b, idx) => `
+        <div class="flex items-center gap-2 bg-slate-50 border border-slate-200/90 rounded-xl p-2" data-brand-id="${escapeAttr(b.id)}">
+          <input type="text" data-sos-field="name" value="${escapeHtml(b.name)}" placeholder="Brand ${idx + 1}"
+            class="flex-1 min-w-0 bg-white border border-slate-300 rounded-lg px-2.5 py-1.5 text-xs sm:text-sm font-bold text-slate-800 focus:outline-none focus:ring-2 focus:ring-[#124ec0]" />
+          <div class="flex items-center gap-1 shrink-0">
+            <button type="button" data-action="sos-step" data-delta="-1"
+              class="w-7 h-7 rounded-lg bg-white border border-slate-300 font-bold text-slate-700 hover:bg-slate-100 flex items-center justify-center">−</button>
+            <input type="number" min="0" step="1" data-sos-field="phases" value="${b.phases}"
+              class="w-12 text-center bg-white border border-slate-300 rounded-lg py-1 text-xs sm:text-sm font-extrabold text-[#092e6e]" />
+            <button type="button" data-action="sos-step" data-delta="1"
+              class="w-7 h-7 rounded-lg bg-[#092e6e] text-white font-bold hover:bg-blue-950 flex items-center justify-center">+</button>
+          </div>
+          <span class="text-[11px] font-bold text-slate-500 w-9 text-center shrink-0">phases</span>
+          ${sosBrands.length > 1 ? `
+            <button type="button" data-action="sos-remove" title="Remove brand"
+              class="w-7 h-7 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-600 font-bold text-xs flex items-center justify-center shrink-0">✕</button>
+          ` : ""}
+        </div>
+      `).join("");
+    }
+
+    function addSOSBrand() {
+      sosBrands.push({
+        id: "b_" + Date.now() + "_" + Math.floor(Math.random() * 1000),
+        name: "",
+        phases: 0
+      });
+      renderSOSBrands();
+      calculateSOS();
+    }
+
+    function removeSOSBrand(id) {
+      if (sosBrands.length <= 1) return;
+      sosBrands = sosBrands.filter(b => b.id !== id);
+      renderSOSBrands();
+      calculateSOS();
+    }
+
+    function autoFillRemainingPhases() {
+      const totalBays = Math.max(1, parseInt(document.getElementById("sos-total-bays").value, 10) || 1);
+      const phasesPerBay = Math.max(1, parseInt(document.getElementById("sos-phases-per-bay").value, 10) || 1);
+      const capacity = totalBays * phasesPerBay;
+      if (sosBrands.length === 0) return;
+
+      const othersSum = sosBrands.slice(0, -1).reduce((s, b) => s + (parseInt(b.phases, 10) || 0), 0);
+      const remaining = Math.max(0, capacity - othersSum);
+      sosBrands[sosBrands.length - 1].phases = remaining;
+      renderSOSBrands();
+      calculateSOS();
+      showToast(`Assigned ${remaining} remaining phases to last brand`);
+    }
+
+    function calculateSOS() {
+      const totalBays = Math.max(1, parseInt(document.getElementById("sos-total-bays").value, 10) || 1);
+      const phasesPerBay = Math.max(1, parseInt(document.getElementById("sos-phases-per-bay").value, 10) || 1);
+      const totalCapacityPhases = totalBays * phasesPerBay;
+
+      const bayPctDisplay = Number((100 / totalBays).toFixed(2));
+      const phasePctDisplay = Number((bayPctDisplay / phasesPerBay).toFixed(2));
+
+      document.getElementById("sos-bay-pct").textContent = `${bayPctDisplay.toFixed(2)}%`;
+      document.getElementById("sos-bay-formula").textContent = `100 ÷ ${totalBays}`;
+      document.getElementById("sos-phase-pct").textContent = `${phasePctDisplay.toFixed(2)}%`;
+      document.getElementById("sos-phase-formula").textContent = `${bayPctDisplay.toFixed(2)} ÷ ${phasesPerBay}`;
+
+      let usedPhases = 0;
+      let totalSosPct = 0;
+      let candiaSummary = null;
+
+      const computedBrands = sosBrands.map((b, idx) => {
+        const phases = Math.max(0, parseInt(b.phases, 10) || 0);
+        const name = (b.name || "").trim() || `Brand ${idx + 1}`;
+        const sosPct = Number((phases * phasePctDisplay).toFixed(2));
+        usedPhases += phases;
+        totalSosPct = Number((totalSosPct + sosPct).toFixed(2));
+
+        if (!candiaSummary && name.toLowerCase().includes("candia")) {
+          candiaSummary = { name, phases, sosPct };
+        }
+        return { id: b.id, name, phases, sosPct };
+      });
+
+      if (!candiaSummary && computedBrands.length > 0) {
+        candiaSummary = computedBrands[0];
+      }
+
+      document.getElementById("sos-candia-badge").textContent = candiaSummary
+        ? `${candiaSummary.name}: ${candiaSummary.sosPct.toFixed(2)}%`
+        : "0.00%";
+
+      document.getElementById("sos-breakdown-list").innerHTML = computedBrands.map(b => `
+        <div class="px-3.5 py-2 flex items-center justify-between gap-2">
+          <div>
+            <span class="text-xs sm:text-sm font-bold text-slate-800">${escapeHtml(b.name)}</span>
+            <span class="text-[11px] text-slate-500 ml-1.5">(${b.phases} phases × ${phasePctDisplay.toFixed(2)}%)</span>
+          </div>
+          <span class="text-xs sm:text-sm font-extrabold text-[#092e6e]">${b.sosPct.toFixed(2)}%</span>
+        </div>
+      `).join("");
+
+      const overCapacity = usedPhases > totalCapacityPhases;
+      const totalRow = document.getElementById("sos-total-row");
+      totalRow.className = overCapacity
+        ? "px-3.5 py-2.5 bg-rose-100 text-rose-900 text-xs font-extrabold flex items-center justify-between"
+        : "px-3.5 py-2.5 bg-emerald-100 text-emerald-950 text-xs font-extrabold flex items-center justify-between";
+
+      document.getElementById("sos-total-label").textContent =
+        `Total Phases: ${usedPhases} / ${totalCapacityPhases} (${totalBays} bays × ${phasesPerBay} phases)`;
+      document.getElementById("sos-total-pct").textContent = `${totalSosPct.toFixed(2)}%`;
+
+      return {
+        totalBays,
+        phasesPerBay,
+        totalCapacityPhases,
+        bayPct: bayPctDisplay,
+        phasePct: phasePctDisplay,
+        usedPhases,
+        totalSosPct,
+        brands: computedBrands
+      };
+    }
+
+    // --- Category & Product Audit Rendering ---
+    function renderCategoryPills() {
+      const container = document.getElementById("category-filters");
+      container.innerHTML = CATEGORIES.map(cat => {
+        const isSelected = activeCategory === cat;
+        const baseClass = "shrink-0 px-3 py-1.5 rounded-full text-xs font-bold transition border ";
+        const activeClass = isSelected
+          ? "bg-[#092e6e] text-white border-[#092e6e] shadow-2xs"
+          : "bg-slate-50 text-slate-600 border-slate-200 hover:bg-slate-100";
+        return `<button type="button" data-action="select-category" data-category="${escapeAttr(cat)}" class="${baseClass + activeClass}">${escapeHtml(cat)}</button>`;
+      }).join("");
+    }
+
+    function renderProducts() {
+      const searchInput = document.getElementById("search-input");
+      const query = searchInput.value.trim().toLowerCase();
+      document.getElementById("clear-search").classList.toggle("hidden", query.length === 0);
+
+      const filtered = PRODUCTS.filter(p => {
+        if (activeCategory === "Carton Only (Backstore)") {
+          if (!p.isCarton) return false;
+        } else if (activeCategory !== "All" && p.category !== activeCategory) {
+          return false;
+        }
+
+        if (onlyActiveFilter && !isItemModified(p.id)) {
+          return false;
+        }
+
+        if (query) {
+          const hay = `${p.name} ${p.brand} ${p.group} ${p.category}`.toLowerCase();
+          if (!hay.includes(query)) return false;
+        }
+        return true;
+      });
+
+      const listEl = document.getElementById("product-list");
+      if (filtered.length === 0) {
+        listEl.innerHTML = `
+          <div class="bg-white rounded-2xl p-8 text-center border border-slate-200 text-slate-500 text-sm">
+            No products match the selected filter.
+          </div>
+        `;
+        return;
+      }
+
+      const groups = [];
+      const groupMap = {};
+      filtered.forEach(p => {
+        if (!groupMap[p.group]) {
+          groupMap[p.group] = [];
+          groups.push({ title: p.group, items: groupMap[p.group] });
+        }
+        groupMap[p.group].push(p);
+      });
+
+      listEl.innerHTML = groups.map(g => `
+        <div class="bg-white rounded-2xl shadow-xs border border-slate-200/90 overflow-hidden">
+          <div class="px-4 py-2.5 bg-slate-50 border-b border-slate-200/90 flex items-center justify-between">
+            <span class="font-extrabold text-xs uppercase tracking-wide text-slate-700">${escapeHtml(g.title)}</span>
+            <span class="text-[11px] font-semibold text-slate-400">${g.items.length} items</span>
+          </div>
+          <div class="divide-y divide-slate-100">
+            ${g.items.map(p => renderProductRow(p)).join("")}
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function renderProductRow(p) {
+      const d = getItemData(p.id);
+      const modified = isItemModified(p.id);
+      const flags = getItemExpiryFlags(p.id);
+
+      const rowBg = d.oos || flags.hasExpired
+        ? "bg-rose-50/45"
+        : modified
+        ? "bg-blue-50/25"
+        : "bg-white";
+
+      const brandBadgeColor =
+        p.brand === "Candia" ? "bg-blue-100 text-[#092e6e]" :
+        p.brand === "Mazaraana" ? "bg-emerald-100 text-emerald-800" :
+        p.brand === "Libanlait" ? "bg-amber-100 text-amber-800" :
+        "bg-purple-100 text-purple-800";
+
+      return `
+        <div class="p-3.5 ${rowBg} transition space-y-2.5" data-product-id="${escapeAttr(p.id)}">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <div class="flex items-center gap-1.5 flex-wrap">
+                <span class="px-1.5 py-0.5 rounded text-[10px] font-bold ${brandBadgeColor}">${escapeHtml(p.brand)}</span>
+                ${p.isCarton
+                  ? `<span class="px-1.5 py-0.5 rounded text-[10px] font-semibold bg-slate-100 text-slate-600">Carton</span>`
+                  : `<span class="px-1.5 py-0.5 rounded text-[10px] font-semibold bg-cyan-50 text-cyan-700">Fresh (Shelf Only)</span>`
+                }
+                ${d.batches.length > 0 ? `
+                  <span class="px-1.5 py-0.5 rounded text-[10px] font-bold bg-indigo-50 text-indigo-700 border border-indigo-200">
+                    ${d.batches.length} expiry date(s) • ${getTotalBatchQtyForItem(p.id)} pcs
+                  </span>
+                ` : ""}
+              </div>
+              <div class="font-bold text-sm text-slate-900 mt-1">${escapeHtml(p.name)}</div>
+            </div>
+
+            <button type="button" data-action="toggle-oos"
+              class="shrink-0 px-3 py-1.5 rounded-xl text-xs font-extrabold border transition ${
+                d.oos
+                  ? "bg-rose-600 text-white border-rose-600 shadow-2xs"
+                  : "bg-white text-slate-600 border-slate-300 hover:border-rose-400 hover:text-rose-600"
+              }">
+              ${d.oos ? "OUT OF STOCK ✓" : "Out of Stock"}
+            </button>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-0.5">
+            ${p.isCarton ? `
+              <div class="flex items-center justify-between bg-slate-50 border border-slate-200/90 rounded-xl px-2.5 py-1.5">
+                <span class="text-[11px] font-bold text-slate-600">Order Backstore (Cartons)</span>
+                <div class="flex items-center gap-1.5">
+                  <button type="button" data-action="order-step" data-delta="-1"
+                    class="w-7 h-7 rounded-lg bg-white border border-slate-300 font-bold text-slate-700 hover:bg-slate-100 flex items-center justify-center">−</button>
+                  <input type="number" min="0" data-audit-field="orderQty" value="${d.orderQty}"
+                    class="w-11 text-center font-extrabold text-sm bg-white border border-slate-300 rounded-lg py-0.5 text-[#092e6e]" />
+                  <button type="button" data-action="order-step" data-delta="1"
+                    class="w-7 h-7 rounded-lg bg-[#092e6e] text-white font-bold hover:bg-blue-950 flex items-center justify-center">+</button>
+                </div>
+              </div>
+            ` : `
+              <div class="flex items-center justify-between bg-slate-50/60 border border-dashed border-slate-200 rounded-xl px-2.5 py-1.5">
+                <span class="text-[11px] font-medium text-slate-400">Fresh Dairy — No Backstore Carton Order</span>
+              </div>
+            `}
+
+            <div class="flex items-center justify-between bg-slate-50 border border-slate-200/90 rounded-xl px-2.5 py-1.5">
+              <span class="text-[11px] font-bold text-slate-600">Depot Level</span>
+              <div class="flex items-center gap-1">
+                ${["Low", "Medium", "High"].map(lvl => {
+                  const active = d.depot === lvl;
+                  let cls = "bg-white text-slate-600 border-slate-300";
+                  if (active && lvl === "Low") cls = "bg-rose-600 text-white border-rose-600";
+                  if (active && lvl === "Medium") cls = "bg-amber-500 text-white border-amber-500";
+                  if (active && lvl === "High") cls = "bg-emerald-600 text-white border-emerald-600";
+                  return `<button type="button" data-action="set-depot" data-depot="${lvl}"
+                    class="px-2 py-1 rounded-lg text-[11px] font-bold border transition ${cls}">${lvl}</button>`;
+                }).join("")}
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // --- All Products Checklist (Multi-Expiry Date Database) ---
+    function saveProductExpiryBatch(productId) {
+      const product = PRODUCT_MAP[productId];
+      if (!product) return;
+
+      const d = getItemData(productId);
+      const draft = getDraftBatch(productId);
+      const qty = parseInt(draft.qty, 10);
+      const expDate = (draft.expDate || "").trim();
+      const note = (draft.note || "").trim();
+
+      if (!qty || qty <= 0) {
+        showToast(`Enter quantity (> 0) for ${product.name}`);
+        return;
+      }
+      if (!expDate) {
+        showToast(`Select an expiry date for ${product.name}`);
+        return;
+      }
+
+      const newBatch = normalizeBatch({
+        id: "batch_" + Date.now() + "_" + Math.floor(Math.random() * 100000),
+        qty,
+        expDate,
+        note,
+        savedAt: new Date().toISOString()
+      });
+
+      d.batches.push(newBatch);
+      persistProductBatchesToDB(productId, d.batches);
+
+      // Reset quick entry inputs so the user can immediately add another expiry date
+      draftBatchInputs[productId] = { qty: "", expDate: "", note: "" };
+
+      renderAllProductsChecklist();
+      renderProducts();
+      updateStats();
+      showToast(`Saved ${qty} pcs (${expDate}) for ${product.name}`);
+    }
+
+    function deleteProductExpiryBatch(productId, batchId) {
+      const d = getItemData(productId);
+      d.batches = d.batches.filter(b => b.id !== batchId);
+      delete editingBatchMap[`${productId}::${batchId}`];
+      persistProductBatchesToDB(productId, d.batches);
+      renderAllProductsChecklist();
+      renderProducts();
+      updateStats();
+      showToast("Removed expiry batch");
+    }
+
+    function toggleEditProductBatch(productId, batchId) {
+      const key = `${productId}::${batchId}`;
+      const d = getItemData(productId);
+      const target = d.batches.find(b => b.id === batchId);
+      if (!target) return;
+
+      if (editingBatchMap[key]) {
+        delete editingBatchMap[key];
+      } else {
+        editingBatchMap[key] = {
+          qty: target.qty,
+          expDate: target.expDate,
+          note: target.note || ""
+        };
+      }
+      renderAllProductsChecklist();
+    }
+
+    function saveEditedProductBatch(productId, batchId) {
+      const key = `${productId}::${batchId}`;
+      const d = getItemData(productId);
+      const target = d.batches.find(b => b.id === batchId);
+      const editDraft = editingBatchMap[key];
+      if (!target || !editDraft) return;
+
+      const qty = parseInt(editDraft.qty, 10);
+      const expDate = (editDraft.expDate || "").trim();
+      if (!qty || qty <= 0) {
+        showToast("Batch quantity must be at least 1");
+        return;
+      }
+      if (!expDate) {
+        showToast("Batch expiry date is required");
+        return;
+      }
+
+      target.qty = qty;
+      target.expDate = expDate;
+      target.note = (editDraft.note || "").trim();
+      delete editingBatchMap[key];
+
+      persistProductBatchesToDB(productId, d.batches);
+      renderAllProductsChecklist();
+      renderProducts();
+      updateStats();
+      showToast("Updated expiry batch");
+    }
+
+    function clearAllChecklistBatches() {
+      PRODUCTS.forEach(p => {
+        const d = getItemData(p.id);
+        d.batches = [];
+      });
+      draftBatchInputs = {};
+      editingBatchMap = {};
+      persistAllBatchesToDB();
+      renderAllProductsChecklist();
+      renderProducts();
+      updateStats();
+      showToast("Cleared all saved expiry batches");
+    }
+
+    function updateChecklistCounters() {
+      let loggedProducts = 0;
+      let totalUnits = 0;
+      let totalBatches = 0;
+      let flaggedProducts = 0;
+
+      PRODUCTS.forEach(p => {
+        const d = getItemData(p.id);
+        if (d.batches.length > 0) {
+          loggedProducts++;
+          totalBatches += d.batches.length;
+          totalUnits += getTotalBatchQtyForItem(p.id);
+          if (getItemExpiryFlags(p.id).flagged) {
+            flaggedProducts++;
+          }
+        }
+      });
+
+      document.getElementById("chk-logged-items").textContent = loggedProducts;
+      document.getElementById("chk-total-qty").textContent = totalUnits;
+      document.getElementById("chk-batches-count").textContent = totalBatches;
+      document.getElementById("stat-checklist-logged").textContent = loggedProducts;
+
+      let oosCount = 0;
+      let orderCount = 0;
+      Object.values(itemState).forEach(d => {
+        if (d.oos) oosCount++;
+        if (d.orderQty > 0) orderCount++;
+      });
+
+      document.getElementById("stat-oos").textContent = oosCount;
+      document.getElementById("stat-order").textContent = orderCount;
+      document.getElementById("stat-expiry").textContent = flaggedProducts;
+    }
+
+    function renderAllProductsChecklist() {
+      const container = document.getElementById("all-products-checklist-rows");
+      const query = document.getElementById("checklist-search-input").value.trim().toLowerCase();
+      document.getElementById("clear-checklist-search").classList.toggle("hidden", query.length === 0);
+
+      const list = PRODUCTS.filter(p => {
+        const d = getItemData(p.id);
+        if (checklistOnlyEntered && d.batches.length === 0) return false;
+        if (query) {
+          const hay = `${p.name} ${p.brand} ${p.group} ${p.category}`.toLowerCase();
+          if (!hay.includes(query)) return false;
+        }
+        return true;
+      });
+
+      if (list.length === 0) {
+        container.innerHTML = `
+          <div class="p-6 text-center text-xs sm:text-sm text-slate-500 border border-slate-200 rounded-xl">
+            No products match your checklist filter.
+          </div>
+        `;
+        updateChecklistCounters();
+        return;
+      }
+
+      container.innerHTML = list.map((p, index) => {
+        const d = getItemData(p.id);
+        const draft = getDraftBatch(p.id);
+        const totalQty = getTotalBatchQtyForItem(p.id);
+        const hasSaved = d.batches.length > 0;
+
+        const brandBadgeColor =
+          p.brand === "Candia" ? "bg-blue-100 text-[#092e6e]" :
+          p.brand === "Mazaraana" ? "bg-emerald-100 text-emerald-800" :
+          p.brand === "Libanlait" ? "bg-amber-100 text-amber-800" :
+          "bg-purple-100 text-purple-800";
+
+        const batchesHtml = hasSaved ? `
+          <div class="mt-2.5 bg-slate-50 border border-slate-200/90 rounded-xl divide-y divide-slate-200/70 overflow-hidden">
+            ${d.batches.map((b, bIdx) => {
+              const meta = getBatchExpiryMeta(b.expDate);
+              const editKey = `${p.id}::${b.id}`;
+              const editState = editingBatchMap[editKey];
+
+              if (editState) {
+                return `
+                  <div class="p-2 bg-blue-50/70 flex flex-wrap items-center justify-between gap-2" data-product-id="${escapeAttr(p.id)}" data-batch-id="${escapeAttr(b.id)}">
+                    <div class="flex items-center gap-1.5 flex-wrap flex-1">
+                      <input type="number" min="1" data-edit-field="qty" value="${editState.qty}" placeholder="Qty"
+                        class="w-16 bg-white border border-slate-300 rounded-lg px-2 py-1 text-xs font-extrabold text-[#092e6e]" />
+                      <input type="date" data-edit-field="expDate" value="${escapeAttr(editState.expDate)}"
+                        class="bg-white border border-slate-300 rounded-lg px-2 py-1 text-xs font-semibold text-slate-800" />
+                      <input type="text" data-edit-field="note" value="${escapeHtml(editState.note)}" placeholder="Note (optional)"
+                        class="flex-1 min-w-[110px] bg-white border border-slate-300 rounded-lg px-2 py-1 text-xs text-slate-700" />
+                    </div>
+                    <div class="flex items-center gap-1 shrink-0">
+                      <button type="button" data-action="save-batch-edit"
+                        class="px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-[11px] font-extrabold">
+                        Save
+                      </button>
+                      <button type="button" data-action="cancel-batch-edit"
+                        class="px-2 py-1 rounded-lg bg-slate-200 hover:bg-slate-300 text-slate-700 text-[11px] font-bold">
+                        Cancel
+                      </button>
+                    </div>
+                  </div>
+                `;
+              }
+
+              return `
+                <div class="px-2.5 py-1.5 flex items-center justify-between gap-2 text-xs" data-product-id="${escapeAttr(p.id)}" data-batch-id="${escapeAttr(b.id)}">
+                  <div class="flex items-center gap-2 flex-wrap min-w-0">
+                    <span class="text-[10px] font-bold text-slate-400">#${bIdx + 1}</span>
+                    <span class="font-extrabold text-[#092e6e]">${b.qty} pcs</span>
+                    <span class="font-semibold text-slate-700">Exp: ${escapeHtml(b.expDate)}</span>
+                    <span class="px-1.5 py-0.5 rounded-full text-[10px] font-extrabold ${meta.badgeCls}">${meta.label}</span>
+                    ${b.note ? `<span class="text-[11px] text-slate-500 italic">(${escapeHtml(b.note)})</span>` : ""}
+                  </div>
+                  <div class="flex items-center gap-1 shrink-0">
+                    <button type="button" data-action="start-batch-edit"
+                      class="px-2 py-0.5 rounded-md bg-white hover:bg-blue-50 text-[#124ec0] border border-blue-200 text-[10px] font-bold">
+                      Edit
+                    </button>
+                    <button type="button" data-action="delete-batch"
+                      class="px-2 py-0.5 rounded-md bg-white hover:bg-rose-50 text-rose-600 border border-rose-200 text-[10px] font-bold">
+                      ✕
+                    </button>
+                  </div>
+                </div>
+              `;
+            }).join("")}
+          </div>
+        ` : "";
+
+        return `
+          <div class="p-3 rounded-xl border transition ${
+            hasSaved ? "bg-blue-50/25 border-blue-200/80" : "bg-white border-slate-200/90"
+          }" data-product-id="${escapeAttr(p.id)}">
+            <div class="flex items-center justify-between gap-2 flex-wrap">
+              <div class="flex items-center gap-1.5 flex-wrap">
+                <span class="text-[11px] font-bold text-slate-400">${index + 1}.</span>
+                <span class="px-1.5 py-0.5 rounded text-[10px] font-bold ${brandBadgeColor}">${escapeHtml(p.brand)}</span>
+                <span class="font-bold text-xs sm:text-sm text-slate-900">${escapeHtml(p.name)}</span>
+              </div>
+              <div class="flex items-center gap-1.5">
+                <span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-slate-100 text-slate-700">
+                  Total: ${totalQty} pcs
+                </span>
+                <span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-blue-50 text-[#092e6e]">
+                  ${d.batches.length} date(s)
+                </span>
+              </div>
+            </div>
+
+            <!-- Add New Expiry Date Batch Row -->
+            <div class="mt-2.5 flex flex-wrap items-center gap-1.5 bg-slate-50/90 border border-slate-200/80 rounded-xl p-2">
+              <input type="number" min="1" step="1" data-draft-field="qty" value="${escapeAttr(draft.qty)}" placeholder="Qty"
+                aria-label="Quantity for ${escapeAttr(p.name)}"
+                class="w-16 bg-white border border-slate-300 rounded-lg px-2 py-1.5 text-xs font-extrabold text-[#092e6e] focus:outline-none focus:ring-2 focus:ring-[#124ec0]" />
+
+              <input type="date" data-draft-field="expDate" value="${escapeAttr(draft.expDate)}"
+                aria-label="Expiry date for ${escapeAttr(p.name)}"
+                class="bg-white border border-slate-300 rounded-lg px-2 py-1.5 text-xs font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-[#124ec0]" />
+
+              <input type="text" data-draft-field="note" value="${escapeHtml(draft.note)}" placeholder="Shelf / batch note (opt)"
+                aria-label="Batch note for ${escapeAttr(p.name)}"
+                class="flex-1 min-w-[110px] bg-white border border-slate-300 rounded-lg px-2.5 py-1.5 text-xs text-slate-700 focus:outline-none focus:ring-2 focus:ring-[#124ec0]" />
+
+              <button type="button" data-action="save-expiry-batch"
+                class="shrink-0 px-3 py-1.5 rounded-lg bg-[#092e6e] hover:bg-[#072354] text-white text-xs font-extrabold shadow-2xs transition">
+                OK / Save Date
+              </button>
+            </div>
+
+            ${batchesHtml}
+          </div>
+        `;
+      }).join("");
+
+      updateChecklistCounters();
+    }
+
+    function updateStats() {
+      updateChecklistCounters();
+    }
+
+    // --- Report Generation, URL Hash Sharing & Saved Visits ---
+    function collectReportPayload() {
+      const storeName = document.getElementById("store-name").value.trim() || "Unnamed Supermarket";
+      const country = document.getElementById("store-country").value.trim() || "Lebanon";
+      const date = document.getElementById("report-date").value;
+      const time = document.getElementById("report-time").value;
+      const notes = document.getElementById("report-notes").value.trim();
+      const sos = calculateSOS();
+
+      const activeItems = {};
+      PRODUCTS.forEach(p => {
+        if (isItemModified(p.id)) {
+          const raw = getItemData(p.id);
+          activeItems[p.id] = {
+            oos: Boolean(raw.oos),
+            orderQty: Math.max(0, parseInt(raw.orderQty, 10) || 0),
+            depot: raw.depot || "",
+            batches: raw.batches.map(b => normalizeBatch(b))
+          };
+        }
+      });
+
+      return {
+        v: 4,
+        storeName,
+        country,
+        date,
+        time,
+        notes,
+        sos,
+        items: activeItems
+      };
+    }
+
+    function generateFormattedText(payload) {
+      const lines = [];
+      lines.push(`*CANDIA MERCHANDISER REPORT*`);
+      lines.push(`*Supermarket:* ${payload.storeName}`);
+      lines.push(`*Country:* ${payload.country}`);
+      lines.push(`*Date & Time:* ${payload.date} at ${payload.time}`);
+      lines.push(`--------------------------------`);
+
+      if (payload.sos) {
+        lines.push(`*SHARE OF SHELF (SOS):*`);
+        lines.push(`• Bays: ${payload.sos.totalBays} | Phases/Bay: ${payload.sos.phasesPerBay} (Bay: ${payload.sos.bayPct.toFixed(2)}%, Phase: ${payload.sos.phasePct.toFixed(2)}%)`);
+        payload.sos.brands.forEach(b => {
+          lines.push(`• ${b.name}: *${b.sosPct.toFixed(2)}%* (${b.phases} phases)`);
+        });
+        lines.push(`• Total Used: ${payload.sos.usedPhases}/${payload.sos.totalCapacityPhases} phases (*${payload.sos.totalSosPct.toFixed(2)}%)`);
+      }
+
+      const oosList = [];
+      const orderList = [];
+      const expiredBatches = [];
+      const soonBatches = [];
+      const checklistLines = [];
+      let checklistTotalUnits = 0;
+      let checklistTotalBatches = 0;
+
+      PRODUCTS.forEach(p => {
+        const d = payload.items[p.id];
+        if (!d) return;
+        if (d.oos) oosList.push(`• ${p.name} (${p.brand})`);
+        if (p.isCarton && d.orderQty > 0) orderList.push(`• ${p.name}: *${d.orderQty} cartons*`);
+
+        const batches = Array.isArray(d.batches) ? d.batches : [];
+        if (batches.length > 0) {
+          let itemSum = 0;
+          const batchParts = batches.map(b => {
+            const qty = Math.max(0, parseInt(b.qty, 10) || 0);
+            itemSum += qty;
+            checklistTotalUnits += qty;
+            checklistTotalBatches++;
+
+            const meta = getBatchExpiryMeta(b.expDate);
+            const noteStr = b.note ? ` (${b.note})` : "";
+            if (meta.kind === "expired") {
+              expiredBatches.push(`• ${p.name} (${p.brand}): *${qty} pcs* — ${meta.label} [${b.expDate}]${noteStr}`);
+            } else if (meta.kind === "soon") {
+              soonBatches.push(`• ${p.name} (${p.brand}): *${qty} pcs* — ${meta.label} [${b.expDate}]${noteStr}`);
+            }
+            return `${qty} pcs @ ${b.expDate}${b.note ? ` [${b.note}]` : ""}`;
+          });
+
+          checklistLines.push(`• ${p.name} (${p.brand}) — Total: *${itemSum} pcs* → ${batchParts.join(" | ")}`);
+        }
+      });
+
+      lines.push(`\n*1. OUT OF STOCK (${oosList.length}):*`);
+      lines.push(oosList.length ? oosList.join("\n") : "• None");
+
+      lines.push(`\n*2. BACKSTORE CARTON ORDER (${orderList.length}):*`);
+      lines.push(orderList.length ? orderList.join("\n") : "• No carton orders");
+
+      lines.push(`\n*3. EXPIRED / DUE TODAY BATCHES (${expiredBatches.length}):*`);
+      lines.push(expiredBatches.length ? expiredBatches.join("\n") : "• None");
+
+      lines.push(`\n*4. EXPIRING SOON / NEAR EXPIRY (${soonBatches.length}):*`);
+      lines.push(soonBatches.length ? soonBatches.join("\n") : "• None");
+
+      lines.push(`\n*5. ALL PRODUCTS CHECKLIST (${checklistLines.length} products, ${checklistTotalBatches} batches, ${checklistTotalUnits} pcs):*`);
+      lines.push(checklistLines.length ? checklistLines.join("\n") : "• None");
+
+      if (payload.notes) {
+        lines.push(`\n*Notes:* ${payload.notes}`);
+      }
+
+      return lines.join("\n");
+    }
+
+    function encodePayloadToHash(payload) {
+      const jsonStr = JSON.stringify(payload);
+      const b64 = btoa(unescape(encodeURIComponent(jsonStr)));
+      return `${window.location.href.split("#")[0]}#report=${b64}`;
+    }
+
+    function loadFromHash(encoded) {
+      try {
+        const jsonStr = decodeURIComponent(escape(atob(encoded)));
+        const payload = JSON.parse(jsonStr);
+        applyPayloadToForm(payload);
+        document.getElementById("shared-banner").classList.remove("hidden");
+        showToast("Loaded shared report from link");
+      } catch (e) {
+        console.error("Invalid report link", e);
+        renderSOSBrands();
+        calculateSOS();
+      }
+    }
+
+    function applyPayloadToForm(payload) {
+      document.getElementById("store-name").value = payload.storeName || "";
+      document.getElementById("store-country").value = payload.country || "Lebanon";
+      if (payload.date) document.getElementById("report-date").value = payload.date;
+      if (payload.time) document.getElementById("report-time").value = payload.time;
+      document.getElementById("report-notes").value = payload.notes || "";
+
+      if (payload.sos) {
+        document.getElementById("sos-total-bays").value = payload.sos.totalBays || 3;
+        document.getElementById("sos-phases-per-bay").value = payload.sos.phasesPerBay || 10;
+        if (Array.isArray(payload.sos.brands) && payload.sos.brands.length > 0) {
+          sosBrands = payload.sos.brands.map((b, i) => ({
+            id: b.id || ("b_" + i),
+            name: b.name || "",
+            phases: parseInt(b.phases, 10) || 0
+          }));
+        }
+      }
+      renderSOSBrands();
+      calculateSOS();
+
+      const dbBatchesMap = readBatchesFromLocalStorage();
+      itemState = {};
+      PRODUCTS.forEach(p => {
+        const src = (payload.items && payload.items[p.id]) || {};
+        let batches = [];
+        if (Array.isArray(src.batches) && src.batches.length > 0) {
+          batches = src.batches.map(b => normalizeBatch(b));
+        } else if (Array.isArray(dbBatchesMap[p.id]) && dbBatchesMap[p.id].length > 0) {
+          batches = dbBatchesMap[p.id].map(b => normalizeBatch(b));
+        }
+
+        itemState[p.id] = {
+          oos: Boolean(src.oos),
+          orderQty: Math.max(0, parseInt(src.orderQty, 10) || 0),
+          depot: src.depot || "",
+          batches
+        };
+      });
+
+      persistAllBatchesToDB();
+      renderProducts();
+      renderAllProductsChecklist();
+      updateStats();
+    }
+
+    function exitSharedView() {
+      try {
+        history.replaceState(null, "", window.location.pathname + window.location.search);
+      } catch (err) {
+        console.warn("Unable to clear URL hash:", err);
+      }
+      document.getElementById("shared-banner").classList.add("hidden");
+    }
+
+    function openReportModal() {
+      const storeInput = document.getElementById("store-name").value.trim();
+      if (!storeInput) {
+        document.getElementById("store-name").focus();
+        showToast("Please enter the Supermarket Name first");
+        return;
+      }
+
+      const payload = collectReportPayload();
+      const shareUrl = encodePayloadToHash(payload);
+      const formattedText = generateFormattedText(payload);
+
+      try {
+        history.replaceState(null, "", `#report=${shareUrl.split("#report=")[1]}`);
+      } catch (err) {
+        console.warn("Unable to update URL hash:", err);
+      }
+
+      document.getElementById("share-link-input").value = shareUrl;
+      document.getElementById("report-preview-text").textContent = formattedText;
+      document.getElementById("report-modal").classList.remove("hidden");
+    }
+
+    function closeReportModal() {
+      document.getElementById("report-modal").classList.add("hidden");
+    }
+
+    function copyTextFallback(text) {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.focus();
+      ta.select();
+      try {
+        document.execCommand("copy");
+      } catch (err) {
+        console.error("Copy fallback failed:", err);
+      }
+      document.body.removeChild(ta);
+    }
+
+    function copyShareLink() {
+      const input = document.getElementById("share-link-input");
+      input.select();
+      input.setSelectionRange(0, 99999);
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(input.value).catch(() => copyTextFallback(input.value));
+      } else {
+        copyTextFallback(input.value);
+      }
+      const badge = document.getElementById("link-copied-badge");
+      badge.classList.remove("hidden");
+      setTimeout(() => badge.classList.add("hidden"), 2000);
+      showToast("Report link copied!");
+    }
+
+    function copyReportText() {
+      const text = document.getElementById("report-preview-text").textContent;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).catch(() => copyTextFallback(text));
+      } else {
+        copyTextFallback(text);
+      }
+      const lbl = document.getElementById("copy-text-label");
+      lbl.textContent = "Copied Report Text ✓";
+      setTimeout(() => (lbl.textContent = "Copy Formatted Report"), 2000);
+      showToast("Formatted report copied!");
+    }
+
+    function sendWhatsApp() {
+      const text = document.getElementById("report-preview-text").textContent;
+      const url = `https://wa.me/?text=${encodeURIComponent(text)}`;
+      window.open(url, "_blank");
+    }
+
+    async function saveReportLocally() {
+      const storeInput = document.getElementById("store-name").value.trim();
+      if (!storeInput) {
+        document.getElementById("store-name").focus();
+        showToast("Enter Supermarket Name to save");
+        return;
+      }
+      const payload = collectReportPayload();
+      payload.savedAt = new Date().toISOString();
+      payload.id = Date.now();
+
+      const historyList = await loadReportsFromDB();
+      historyList.unshift(payload);
+      const trimmed = historyList.slice(0, 30);
+      persistReportsToDB(trimmed);
+      await updateHistoryBadge();
+      showToast(`Saved report for ${payload.storeName}`);
+    }
+
+    async function updateHistoryBadge() {
+      const list = await loadReportsFromDB();
+      document.getElementById("history-badge").textContent = list.length;
+    }
+
+    async function openHistoryModal() {
+      const list = await loadReportsFromDB();
+      const container = document.getElementById("history-list");
+      if (list.length === 0) {
+        container.innerHTML = `<p class="text-sm text-slate-500 text-center py-8">No saved customer reports yet.</p>`;
+      } else {
+        container.innerHTML = list.map((rep, idx) => `
+          <div class="border border-slate-200 rounded-xl p-3 flex items-center justify-between gap-2 hover:bg-slate-50" data-history-idx="${idx}">
+            <div>
+              <div class="font-bold text-sm text-slate-900">${escapeHtml(rep.storeName)}</div>
+              <div class="text-xs text-slate-500">${escapeHtml(rep.country)} • ${escapeHtml(rep.date || "")} ${escapeHtml(rep.time || "")}</div>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <button type="button" data-action="open-saved-report"
+                class="px-3 py-1.5 rounded-lg bg-[#092e6e] text-white text-xs font-bold">
+                Open
+              </button>
+              <button type="button" data-action="delete-saved-report"
+                class="px-2.5 py-1.5 rounded-lg bg-rose-50 text-rose-600 text-xs font-bold">
+                ✕
+              </button>
+            </div>
+          </div>
+        `).join("");
+      }
+      document.getElementById("history-modal").classList.remove("hidden");
+    }
+
+    function closeHistoryModal() {
+      document.getElementById("history-modal").classList.add("hidden");
+    }
+
+    async function loadSavedReport(idx) {
+      const list = await loadReportsFromDB();
+      if (list[idx]) {
+        applyPayloadToForm(list[idx]);
+        closeHistoryModal();
+        showToast(`Loaded ${list[idx].storeName}`);
+      }
+    }
+
+    async function deleteSavedReport(idx) {
+      const list = await loadReportsFromDB();
+      list.splice(idx, 1);
+      persistReportsToDB(list);
+      await updateHistoryBadge();
+      await openHistoryModal();
+    }
+
+    function resetCurrentForm() {
+      document.getElementById("store-name").value = "";
+      document.getElementById("report-notes").value = "";
+      document.getElementById("sos-total-bays").value = 3;
+      document.getElementById("sos-phases-per-bay").value = 10;
+      sosBrands = [
+        { id: "b_candia", name: "Candia", phases: 14 },
+        { id: "b_taanayel", name: "Taanayel", phases: 14 },
+        { id: "b_leen", name: "Leen", phases: 2 }
+      ];
+      itemState = {};
+      draftBatchInputs = {};
+      editingBatchMap = {};
+      persistAllBatchesToDB();
+      exitSharedView();
+      setNowDateTime();
+      renderSOSBrands();
+      calculateSOS();
+      renderProducts();
+      renderAllProductsChecklist();
+      updateStats();
+      showToast("New report ready");
+    }
+
+    // --- Event Delegation Setup ---
+    function bindEventListeners() {
+      document.getElementById("open-history-btn").addEventListener("click", openHistoryModal);
+      document.getElementById("new-report-btn").addEventListener("click", resetCurrentForm);
+      document.getElementById("exit-shared-btn").addEventListener("click", exitSharedView);
+      document.getElementById("set-now-btn").addEventListener("click", setNowDateTime);
+      document.getElementById("save-store-preset-btn").addEventListener("click", saveCurrentStorePreset);
+
+      document.getElementById("saved-stores-list").addEventListener("click", (e) => {
+        const btn = e.target.closest("[data-action='select-store']");
+        if (!btn) return;
+        const idx = parseInt(btn.dataset.storeIdx, 10);
+        if (!Number.isNaN(idx)) selectStorePreset(idx);
+      });
+
+      document.getElementById("sos-total-bays").addEventListener("input", calculateSOS);
+      document.getElementById("sos-phases-per-bay").addEventListener("input", calculateSOS);
+      document.getElementById("add-sos-brand-btn").addEventListener("click", addSOSBrand);
+      document.getElementById("fill-remaining-sos-btn").addEventListener("click", autoFillRemainingPhases);
+
+      const sosBrandsEl = document.getElementById("sos-brands-list");
+      sosBrandsEl.addEventListener("click", (e) => {
+        const btn = e.target.closest("button[data-action]");
+        if (!btn) return;
+        const row = btn.closest("[data-brand-id]");
+        if (!row) return;
+        const brandId = row.dataset.brandId;
+        const brand = sosBrands.find(b => b.id === brandId);
+        if (!brand) return;
+
+        if (btn.dataset.action === "sos-step") {
+          const delta = parseInt(btn.dataset.delta, 10) || 0;
+          brand.phases = Math.max(0, (parseInt(brand.phases, 10) || 0) + delta);
+          renderSOSBrands();
+          calculateSOS();
+        } else if (btn.dataset.action === "sos-remove") {
+          removeSOSBrand(brandId);
+        }
+      });
+
+      sosBrandsEl.addEventListener("input", (e) => {
+        const input = e.target.closest("[data-sos-field]");
+        if (!input) return;
+        const row = input.closest("[data-brand-id]");
+        if (!row) return;
+        const brand = sosBrands.find(b => b.id === row.dataset.brandId);
+        if (!brand) return;
+
+        if (input.dataset.sosField === "name") {
+          brand.name = input.value;
+        } else if (input.dataset.sosField === "phases") {
+          brand.phases = Math.max(0, parseInt(input.value, 10) || 0);
+        }
+        calculateSOS();
+      });
+
+      document.getElementById("search-input").addEventListener("input", renderProducts);
+      document.getElementById("clear-search").addEventListener("click", () => {
+        document.getElementById("search-input").value = "";
+        renderProducts();
+      });
+      document.getElementById("only-active-btn").addEventListener("click", () => {
+        onlyActiveFilter = !onlyActiveFilter;
+        const btn = document.getElementById("only-active-btn");
+        btn.className = onlyActiveFilter
+          ? "shrink-0 px-3 py-2 rounded-xl border border-[#092e6e] bg-blue-50 text-xs font-bold text-[#092e6e] transition"
+          : "shrink-0 px-3 py-2 rounded-xl border border-slate-200 bg-slate-50 text-xs font-bold text-slate-600 transition";
+        renderProducts();
+      });
+
+      document.getElementById("category-filters").addEventListener("click", (e) => {
+        const btn = e.target.closest("button[data-action='select-category']");
+        if (!btn) return;
+        activeCategory = btn.dataset.category || "All";
+        renderCategoryPills();
+        renderProducts();
+      });
+
+      const productListEl = document.getElementById("product-list");
+      productListEl.addEventListener("click", (e) => {
+        const btn = e.target.closest("button[data-action]");
+        if (!btn) return;
+        const card = btn.closest("[data-product-id]");
+        if (!card) return;
+        const productId = card.dataset.productId;
+        const d = getItemData(productId);
+
+        if (btn.dataset.action === "toggle-oos") {
+          d.oos = !d.oos;
+          renderProducts();
+          updateStats();
+        } else if (btn.dataset.action === "order-step") {
+          const delta = parseInt(btn.dataset.delta, 10) || 0;
+          d.orderQty = Math.max(0, (parseInt(d.orderQty, 10) || 0) + delta);
+          renderProducts();
+          updateStats();
+        } else if (btn.dataset.action === "set-depot") {
+          const lvl = btn.dataset.depot || "";
+          d.depot = d.depot === lvl ? "" : lvl;
+          renderProducts();
+          updateStats();
+        }
+      });
+
+      productListEl.addEventListener("input", (e) => {
+        const input = e.target.closest("input[data-audit-field='orderQty']");
+        if (!input) return;
+        const card = input.closest("[data-product-id]");
+        if (!card) return;
+        const d = getItemData(card.dataset.productId);
+        d.orderQty = Math.max(0, parseInt(input.value, 10) || 0);
+        updateStats();
+      });
+
+      // Checklist Section Delegation
+      document.getElementById("checklist-only-entered-btn").addEventListener("click", () => {
+        checklistOnlyEntered = !checklistOnlyEntered;
+        const btn = document.getElementById("checklist-only-entered-btn");
+        btn.className = checklistOnlyEntered
+          ? "px-2.5 py-1.5 rounded-xl border border-[#092e6e] bg-blue-50 text-[11px] font-bold text-[#092e6e] transition"
+          : "px-2.5 py-1.5 rounded-xl border border-slate-200 bg-slate-50 text-[11px] font-bold text-slate-600 transition";
+        renderAllProductsChecklist();
+      });
+
+      document.getElementById("clear-checklist-btn").addEventListener("click", clearAllChecklistBatches);
+      document.getElementById("checklist-search-input").addEventListener("input", renderAllProductsChecklist);
+      document.getElementById("clear-checklist-search").addEventListener("click", () => {
+        document.getElementById("checklist-search-input").value = "";
+        renderAllProductsChecklist();
+      });
+
+      const checklistRowsEl = document.getElementById("all-products-checklist-rows");
+      checklistRowsEl.addEventListener("input", (e) => {
+        const draftEl = e.target.closest("[data-draft-field]");
+        if (draftEl) {
+          const card = draftEl.closest("[data-product-id]");
+          if (!card) return;
+          const draft = getDraftBatch(card.dataset.productId);
+          draft[draftEl.dataset.draftField] = draftEl.value;
+          return;
+        }
+
+        const editEl = e.target.closest("[data-edit-field]");
+        if (editEl) {
+          const row = editEl.closest("[data-batch-id]");
+          if (!row) return;
+          const key = `${row.dataset.productId}::${row.dataset.batchId}`;
+          if (editingBatchMap[key]) {
+            editingBatchMap[key][editEl.dataset.editField] = editEl.value;
+          }
+        }
+      });
+
+      checklistRowsEl.addEventListener("change", (e) => {
+        const draftEl = e.target.closest("[data-draft-field]");
+        if (draftEl) {
+          const card = draftEl.closest("[data-product-id]");
+          if (!card) return;
+          const draft = getDraftBatch(card.dataset.productId);
+          draft[draftEl.dataset.draftField] = draftEl.value;
+          return;
+        }
+
+        const editEl = e.target.closest("[data-edit-field]");
+        if (editEl) {
+          const row = editEl.closest("[data-batch-id]");
+          if (!row) return;
+          const key = `${row.dataset.productId}::${row.dataset.batchId}`;
+          if (editingBatchMap[key]) {
+            editingBatchMap[key][editEl.dataset.editField] = editEl.value;
+          }
+        }
+      });
+
+      checklistRowsEl.addEventListener("click", (e) => {
+        const btn = e.target.closest("button[data-action]");
+        if (!btn) return;
+        const action = btn.dataset.action;
+
+        if (action === "save-expiry-batch") {
+          const card = btn.closest("[data-product-id]");
+          if (card) saveProductExpiryBatch(card.dataset.productId);
+          return;
+        }
+
+        const batchRow = btn.closest("[data-batch-id]");
+        if (!batchRow) return;
+        const productId = batchRow.dataset.productId;
+        const batchId = batchRow.dataset.batchId;
+
+        if (action === "delete-batch") {
+          deleteProductExpiryBatch(productId, batchId);
+        } else if (action === "start-batch-edit") {
+          toggleEditProductBatch(productId, batchId);
+        } else if (action === "cancel-batch-edit") {
+          delete editingBatchMap[`${productId}::${batchId}`];
+          renderAllProductsChecklist();
+        } else if (action === "save-batch-edit") {
+          saveEditedProductBatch(productId, batchId);
+        }
+      });
+
+      // Footer & Modals
+      document.getElementById("save-visit-btn").addEventListener("click", saveReportLocally);
+      document.getElementById("open-report-modal-btn").addEventListener("click", openReportModal);
+      document.getElementById("close-report-modal-btn").addEventListener("click", closeReportModal);
+      document.getElementById("copy-share-link-btn").addEventListener("click", copyShareLink);
+      document.getElementById("send-whatsapp-btn").addEventListener("click", sendWhatsApp);
+      document.getElementById("copy-report-text-btn").addEventListener("click", copyReportText);
+
+      document.getElementById("close-history-modal-btn").addEventListener("click", closeHistoryModal);
+      document.getElementById("history-list").addEventListener("click", (e) => {
+        const btn = e.target.closest("button[data-action]");
+        if (!btn) return;
+        const item = btn.closest("[data-history-idx]");
+        if (!item) return;
+        const idx = parseInt(item.dataset.historyIdx, 10);
+        if (Number.isNaN(idx)) return;
+
+        if (btn.dataset.action === "open-saved-report") {
+          loadSavedReport(idx);
+        } else if (btn.dataset.action === "delete-saved-report") {
+          deleteSavedReport(idx);
+        }
+      });
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function escapeAttr(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/'/g, "&#39;")
+        .replace(/"/g, "&quot;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;");
+    }
+
+    async function startApp() {
+      bindEventListeners();
+      setNowDateTime();
+      renderSavedStores();
+      renderCategoryPills();
+
+      await openDatabase();
+      const persistedBatches = await loadPersistedBatchesFromDB();
+
+      itemState = {};
+      PRODUCTS.forEach(p => {
+        const savedList = Array.isArray(persistedBatches[p.id]) ? persistedBatches[p.id] : [];
+        itemState[p.id] = {
+          oos: false,
+          orderQty: 0,
+          depot: "",
+          batches: savedList.map(b => normalizeBatch(b))
+        };
+      });
+
+      if (window.location.hash && window.location.hash.startsWith("#report=")) {
+        loadFromHash(window.location.hash.slice(8));
+      } else {
+        renderSOSBrands();
+        calculateSOS();
+        renderProducts();
+        renderAllProductsChecklist();
+        updateStats();
+      }
+
+      await updateHistoryBadge();
+    }
+
+    window.addEventListener("DOMContentLoaded", startApp);
+  </script>
+</body>
+</html>
